@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.0] - December 23rd, 2026
+- On a wide screen, such as an unfolded phone, the status is on the left and
+  recipes are on the right
+- Recipes use the full height of the screen, so more of them fit
+
 ## [2.0.1] - December 23rd, 2026
 - Holding a recipe no longer selects text on iPhone
 - The screen no longer flashes yellow while clearing a status with DND
@@ -65,6 +70,7 @@ Rebuilt from scratch. Your Slack token and recipes carry over.
 
 First public release!
 
+[2.1.0]: https://github.com/sheck/slackmngr/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/sheck/slackmngr/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/sheck/slackmngr/compare/v1.4.1...v2.0.0
 [1.4.1]: https://github.com/sheck/slackmngr/compare/v1.4.0...v1.4.1

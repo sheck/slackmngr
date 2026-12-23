@@ -155,11 +155,8 @@
         </span>
       </button>
     {/each}
+    <p class="tip">Hold a recipe to pick a different time</p>
   </div>
-
-  <p class="tip">
-    {#if !app.toast && !app.update}Hold a recipe to pick a different time{/if}
-  </p>
 </main>
 
 {#if held}
@@ -172,7 +169,7 @@
     height: 100dvh;
     max-width: 480px;
     margin: 0 auto;
-    padding: calc(var(--top) + 4px) 16px var(--bottom);
+    padding: calc(var(--top) + 4px) var(--side) 0;
     display: flex;
     flex-direction: column;
     background: var(--bg);
@@ -243,11 +240,12 @@
   .pad {
     position: relative;
     flex: 0 1 auto;
-    min-height: 130px;
+    min-height: 220px;
+    padding-bottom: var(--bottom);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    border-radius: 20px;
+    border-radius: 20px 20px 0 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: minmax(max-content, auto);
@@ -313,9 +311,8 @@
     line-height: 1.1;
   }
   .tip {
-    flex: none;
+    grid-column: 1 / -1;
     height: 56px;
-    margin-top: 12px;
     display: grid;
     place-items: center;
     font-size: 14px;
@@ -344,6 +341,46 @@
     }
     .key {
       min-height: 104px;
+    }
+  }
+  @media (min-width: 640px) and (orientation: landscape) {
+    main {
+      max-width: 960px;
+      display: grid;
+      grid-template: auto minmax(0, 1fr) / 1fr 1fr;
+      column-gap: 24px;
+    }
+    header {
+      grid-column: 1 / -1;
+    }
+    section {
+      padding-bottom: calc(var(--bottom) + 56px);
+      overflow-y: auto;
+      justify-content: safe center;
+    }
+    .pad {
+      align-self: center;
+      max-height: 100%;
+    }
+  }
+  @media (min-width: 640px) and (min-height: 600px) and (orientation: landscape) {
+    h1 {
+      font-size: 56px;
+    }
+    h1.long {
+      font-size: 46px;
+    }
+    h1.longer {
+      font-size: 34px;
+    }
+    .emoji {
+      font-size: 60px;
+    }
+    section {
+      gap: 14px;
+    }
+    .key {
+      min-height: 132px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

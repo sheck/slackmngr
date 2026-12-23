@@ -1,4 +1,9 @@
 # SLACKMNGR
 A PWA to manage your Slack away and do not disturb status on the go
 
-<img width="500" src="https://user-images.githubusercontent.com/3035506/150658577-d1643ac9-eaaa-4ddd-9b22-3c311ed328a5.png" alt="v1.1.0 main screen screenshot" />
+<img width="780" src="docs/screenshots.png" alt="Three phone screens: a status with notifications on, in yellow. A status with DND on, in navy. Picking a different time for a recipe." />
+
+- Tap a recipe to set your Slack status, with or without DND
+- Hold a recipe to pick a different time
+
+Your token and recipes stay on your device. The token is only sent to Slack.

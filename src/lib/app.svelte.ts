@@ -62,6 +62,7 @@ class App {
 
   #toastTimer: ReturnType<typeof setTimeout> | undefined
   #changes = 0
+  #answers: Partial<Snapshot> = {}
 
   async start() {
     try {
@@ -137,6 +138,7 @@ class App {
     this.toast = null
     this.busy = what
     this.#changes++
+    this.#answers = {}
     try {
       await work(this.token)
       this.now = Date.now()
@@ -149,35 +151,38 @@ class App {
         () => void this.#change(what, message, work, canUndo, before)
       )
     } finally {
+      this.#showAnswers()
       this.busy = null
     }
   }
 
-  #got(part: Partial<Snapshot>) {
+  #showAnswers() {
     const current = this.slack ?? {
       status: EMPTY,
       dnd: { snoozeUntil: 0, schedule: null },
     }
-    this.slack = { ...current, ...part }
+    this.slack = { ...current, ...this.#answers }
   }
 
   async #setStatus(token: string, status: SlackStatus) {
-    this.#got({ status: await slack.setStatus(token, status) })
+    this.#answers.status = await slack.setStatus(token, status)
   }
 
   async #snooze(token: string, minutes: number) {
     const snoozeUntil = await slack.snooze(token, minutes)
-    this.#got({
-      dnd: { schedule: this.slack?.dnd.schedule ?? null, snoozeUntil },
-    })
+    this.#answers.dnd = {
+      schedule: this.slack?.dnd.schedule ?? null,
+      snoozeUntil,
+    }
     return snoozeUntil
   }
 
   async #endSnooze(token: string) {
     await slack.endSnooze(token)
-    this.#got({
-      dnd: { schedule: this.slack?.dnd.schedule ?? null, snoozeUntil: 0 },
-    })
+    this.#answers.dnd = {
+      schedule: this.slack?.dnd.schedule ?? null,
+      snoozeUntil: 0,
+    }
   }
 
   apply = (recipe: Recipe, minutes = recipe.minutes) =>

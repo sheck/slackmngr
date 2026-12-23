@@ -267,9 +267,6 @@
     gap: 5px;
     text-align: center;
     background: var(--key);
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
   }
   .key:focus-visible {
     outline-offset: -3px;

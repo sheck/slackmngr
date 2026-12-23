@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.0.1] - December 23rd, 2026
+- Holding a recipe no longer selects text on iPhone
+- The screen no longer flashes yellow while clearing a status with DND
+- The first time isn't outlined as if it were picked
+
 ## [2.0.0] - December 23rd, 2026
 
 Rebuilt from scratch. Your Slack token and recipes carry over.
@@ -60,6 +65,7 @@ Rebuilt from scratch. Your Slack token and recipes carry over.
 
 First public release!
 
+[2.0.1]: https://github.com/sheck/slackmngr/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/sheck/slackmngr/compare/v1.4.1...v2.0.0
 [1.4.1]: https://github.com/sheck/slackmngr/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/sheck/slackmngr/compare/v1.3.0...v1.4.0

@@ -1,0 +1,4 @@
+build
+package-lock.json
+src/lib/emoji-data.json
+*.md

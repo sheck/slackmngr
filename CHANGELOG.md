@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.0.0] - December 23rd, 2026
+
+Rebuilt from scratch. Your Slack token and recipes carry over.
+
+### Added
+- Hold a recipe to pick a different time
+- The background shows your status: navy when DND is on, yellow (amber in dark
+  mode) when a status is set with notifications on
+- Undo after setting or clearing a status, and Retry when Slack doesn't respond
+- +15 min
+- Drag recipes to reorder them
+- Emoji picker with search
+
+### Changed
+- Importing, deleting and reordering recipes save right away, with Undo for the
+  first two
+- A recipe without DND now ends DND if it was on. Before, notifications stayed
+  paused without the app showing it.
+- A token is checked with Slack before it's saved
+- Now built with Svelte and Vite
+
 ## [1.4.1] - November 8th, 2022
 - Security update
 
@@ -39,6 +60,7 @@
 
 First public release!
 
+[2.0.0]: https://github.com/sheck/slackmngr/compare/v1.4.1...v2.0.0
 [1.4.1]: https://github.com/sheck/slackmngr/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/sheck/slackmngr/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/sheck/slackmngr/compare/v1.2.0...v1.3.0

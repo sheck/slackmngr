@@ -54,13 +54,13 @@ export function timeChoices(now: number): TimeChoice[] {
     return { minutes, label: `Until ${time}`, detail: span(minutes) }
   }
   const toFive = at(17, 0)
-  const toNine = at(9, 0)
+  const toEight = at(8, 0)
   return [
     until(15),
     until(30),
     until(60),
     until(120),
     toFive >= 15 ? named(17, toFive) : until(240),
-    named(9, toNine >= 15 ? toNine : at(9, 1)),
+    named(8, toEight >= 15 ? toEight : at(8, 1)),
   ]
 }

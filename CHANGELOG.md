@@ -4,6 +4,7 @@
 - On a wide screen, such as an unfolded phone, the status is on the left and
   recipes are on the right
 - Recipes use the full height of the screen, so more of them fit
+- Holding a recipe offers "Until 8 AM" instead of "Until 9 AM"
 
 ## [2.0.1] - December 23rd, 2026
 - Holding a recipe no longer selects text on iPhone

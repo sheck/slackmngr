@@ -103,6 +103,18 @@ button:disabled {
 a {
   color: inherit;
 }
+/* On iOS, a long press on text that can't be selected selects the nearest text
+   that can, so holding a recipe needs this on everything around it too. */
+[data-mode],
+dialog {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input {
+  -webkit-user-select: text;
+  user-select: text;
+}
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 2px;

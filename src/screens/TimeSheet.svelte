@@ -9,13 +9,17 @@
   let { recipe, onclose }: { recipe: Recipe; onclose: () => void } = $props()
 
   let dialog: HTMLDialogElement
+  let title: HTMLHeadingElement
   // The finger that opened this may still be down, and lifting it must not
   // pick a time or close the sheet. Only a press that starts here counts.
   let pressed = false
 
   const choices = $derived(timeChoices(app.now))
 
-  onMount(() => dialog.showModal())
+  onMount(() => {
+    dialog.showModal()
+    title.focus()
+  })
 
   function deliberate(event: MouseEvent) {
     // detail is 0 when a click comes from the keyboard.
@@ -44,7 +48,7 @@
       <span class="glyph" aria-hidden="true">
         {emojiOrLetter(recipe.emoji_name)}
       </span>
-      <h2 id="sheet-title" class="dialog-title">{recipe.name} for how long?</h2>
+      <h2 bind:this={title} id="sheet-title" class="dialog-title" tabindex="-1">{recipe.name} for how long?</h2>
     </div>
     <div class="pair">
       {#each choices as choice (choice.label)}
@@ -90,6 +94,7 @@
   .head h2 {
     min-width: 0;
     overflow-wrap: anywhere;
+    outline: none;
   }
   .glyph {
     font-size: 34px;

@@ -10,6 +10,7 @@ const START = Date.UTC(2026, 11, 23, 20)
 const NOW = START / 1000
 
 let calls: string[]
+let modes: string[]
 let failOn: Record<string, string>
 let profile: Record<string, unknown>
 let snooze: number
@@ -17,6 +18,7 @@ let snooze: number
 async function fakeSlack(url: string, init: { body: URLSearchParams }) {
   const method = url.split("/").pop()!
   calls.push(method)
+  modes.push(app.mode)
   const error = failOn[method]
   if (error === "offline") throw new TypeError("Failed to fetch")
   const reply = (body: object) => ({ status: 200, json: async () => body })
@@ -50,6 +52,7 @@ beforeEach(async () => {
   vi.useFakeTimers({ now: START, toFake: ["Date", "setTimeout"] })
   vi.stubGlobal("fetch", fakeSlack)
   calls = []
+  modes = []
   failOn = {}
   snooze = 0
   profile = { status_text: "", status_emoji: "", status_expiration: 0 }
@@ -126,6 +129,17 @@ test("clear ends both", async () => {
   expect(snooze).toBe(0)
   expect(profile.status_text).toBe("")
   expect(app.mode).toBe("off")
+})
+
+test("the color changes once, however many requests a change takes", async () => {
+  await app.apply(lunch)
+  modes = []
+  await app.clear()
+  expect(modes).toEqual(["dnd", "dnd"])
+
+  modes = []
+  await app.apply(lunch)
+  expect(modes).toEqual(["off", "off"])
 })
 
 test("ending DND keeps the status", async () => {

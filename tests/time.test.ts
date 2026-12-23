@@ -31,7 +31,7 @@ test("times on another day say so", () => {
 test("held choices always lead to a time in the future", () => {
   const find = (hour: number, minute = 0) =>
     timeChoices(at(hour, minute)).map((c) => c.minutes)
-  expect(find(12, 20)).toEqual([15, 30, 60, 120, 280, 1240])
-  expect(find(18)).toEqual([15, 30, 60, 120, 240, 900])
-  expect(find(7)).toEqual([15, 30, 60, 120, 600, 120])
+  expect(find(12, 20)).toEqual([15, 30, 60, 120, 280, 1180])
+  expect(find(18)).toEqual([15, 30, 60, 120, 240, 840])
+  expect(find(7)).toEqual([15, 30, 60, 120, 600, 60])
 })

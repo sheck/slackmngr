@@ -1,21 +1,18 @@
 # Changelog
 
-## [2.0.1] - December 23rd, 2026
-- Holding a recipe no longer selects text on iPhone
-- The screen no longer flashes yellow while clearing a status with DND
-- The first time isn't outlined as if it were picked
-
 ## [2.0.0] - December 23rd, 2026
 
 Rebuilt from scratch. Your Slack token and recipes carry over.
 
 ### Added
-- Hold a recipe to pick a different time
+- Hold a recipe to pick a different time, such as 2 hours or until 8 AM
 - The background shows your status: navy when DND is on, yellow (amber in dark
   mode) when a status is set with notifications on
 - Undo after setting or clearing a status, and Retry when Slack doesn't respond
 - +15 min
 - Drag recipes to reorder them
+- On a wide screen, such as an unfolded phone, the status is on the left and
+  recipes are on the right
 - Emoji picker with search
 
 ### Changed
@@ -65,7 +62,6 @@ Rebuilt from scratch. Your Slack token and recipes carry over.
 
 First public release!
 
-[2.0.1]: https://github.com/sheck/slackmngr/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/sheck/slackmngr/compare/v1.4.1...v2.0.0
 [1.4.1]: https://github.com/sheck/slackmngr/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/sheck/slackmngr/compare/v1.3.0...v1.4.0

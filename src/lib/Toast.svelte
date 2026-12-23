@@ -26,6 +26,12 @@
     right: max(16px, 50vw - 224px);
     bottom: var(--bottom);
   }
+  @media (min-width: 640px) and (orientation: landscape) {
+    :global([data-mode]) ~ .slot {
+      left: calc(max(0px, 50vw - 480px) + var(--side));
+      right: calc(50vw + 12px);
+    }
+  }
   .toast {
     min-height: 56px;
     padding: 6px 6px 6px 20px;

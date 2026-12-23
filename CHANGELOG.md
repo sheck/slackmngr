@@ -16,6 +16,8 @@ Rebuilt from scratch. Your Slack token and recipes carry over.
 - Emoji picker with search
 
 ### Changed
+- New home screen icon. Installed iPhones may keep the old one. Deleting the app
+  to get it also deletes your token and recipes, so export and copy them first.
 - Importing, deleting and reordering recipes save right away, with Undo for the
   first two
 - A recipe without DND now ends DND if it was on. Before, notifications stayed

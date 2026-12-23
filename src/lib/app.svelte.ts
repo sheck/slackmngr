@@ -75,7 +75,11 @@ class App {
     }
     this.ready = true
     void this.refresh()
-    setInterval(() => (this.now = Date.now()), 5_000)
+    setInterval(() => {
+      const snoozed = this.snoozeUntil
+      this.now = Date.now()
+      if (snoozed && !this.snoozeUntil) void this.refresh()
+    }, 5_000)
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState !== "visible") return
       this.now = Date.now()
@@ -178,11 +182,10 @@ class App {
   }
 
   async #endSnooze(token: string) {
-    await slack.endSnooze(token)
-    this.#answers.dnd = {
-      schedule: this.slack?.dnd.schedule ?? null,
-      snoozeUntil: 0,
-    }
+    const ended = this.snoozeUntil
+    const { schedule } = await slack.endSnooze(token)
+    const isEnded = schedule && Math.abs(schedule.end - ended) < 60
+    this.#answers.dnd = { schedule: isEnded ? null : schedule, snoozeUntil: 0 }
   }
 
   apply = (recipe: Recipe, minutes = recipe.minutes) =>

@@ -95,13 +95,14 @@ const toStatus = (profile: Profile): SlackStatus => ({
   until: profile.status_expiration ?? 0,
 })
 
-const toDnd = (dnd: Dnd): SlackDnd => ({
-  snoozeUntil: dnd.snooze_enabled ? (dnd.snooze_endtime ?? 0) : 0,
-  schedule:
-    dnd.dnd_enabled && dnd.next_dnd_start_ts && dnd.next_dnd_end_ts
-      ? { start: dnd.next_dnd_start_ts, end: dnd.next_dnd_end_ts }
-      : null,
-})
+function toDnd(dnd: Dnd): SlackDnd {
+  const snoozeUntil = dnd.snooze_enabled ? (dnd.snooze_endtime ?? 0) : 0
+  const { next_dnd_start_ts: start, next_dnd_end_ts: end } = dnd
+  // During a snooze, Slack can give the snooze itself as the current DND hours.
+  const isSnooze = snoozeUntil > 0 && start! * 1000 <= Date.now()
+  const known = dnd.dnd_enabled && start && end && !isSnooze
+  return { snoozeUntil, schedule: known ? { start, end } : null }
+}
 
 export const slack = {
   async getStatus(token: string) {
@@ -144,9 +145,11 @@ export const slack = {
    */
   async endSnooze(token: string) {
     try {
-      await call(token, "dnd.endSnooze")
+      return toDnd(await call<Dnd>(token, "dnd.endSnooze"))
     } catch (error) {
-      if ((await slack.getDnd(token)).snoozeUntil) throw error
+      const dnd = await slack.getDnd(token)
+      if (dnd.snoozeUntil) throw error
+      return dnd
     }
   },
 }

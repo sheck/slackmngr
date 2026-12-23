@@ -14,6 +14,17 @@ let modes: string[]
 let failOn: Record<string, string>
 let profile: Record<string, unknown>
 let snooze: number
+let hours: { start: number; end: number } | null
+
+function dndHours() {
+  const window = snooze ? { start: NOW, end: snooze } : hours
+  if (!window) return { dnd_enabled: false }
+  return {
+    dnd_enabled: true,
+    next_dnd_start_ts: window.start,
+    next_dnd_end_ts: window.end,
+  }
+}
 
 async function fakeSlack(url: string, init: { body: URLSearchParams }) {
   const method = url.split("/").pop()!
@@ -36,10 +47,11 @@ async function fakeSlack(url: string, init: { body: URLSearchParams }) {
     case "dnd.endSnooze":
       if (!snooze) return reply({ ok: false, error: "snooze_not_active" })
       snooze = 0
-      return reply({ ok: true })
+      return reply({ ok: true, ...dndHours() })
     case "dnd.info":
       return reply({
         ok: true,
+        ...dndHours(),
         ...(snooze
           ? { snooze_enabled: true, snooze_endtime: snooze }
           : { snooze_enabled: false }),
@@ -55,6 +67,7 @@ beforeEach(async () => {
   modes = []
   failOn = {}
   snooze = 0
+  hours = null
   profile = { status_text: "", status_emoji: "", status_expiration: 0 }
   app.now = START
   app.toast = null
@@ -140,6 +153,23 @@ test("the color changes once, however many requests a change takes", async () =>
   modes = []
   await app.apply(lunch)
   expect(modes).toEqual(["off", "off"])
+})
+
+test("a snooze isn't mistaken for scheduled DND once it's cleared", async () => {
+  await app.apply(lunch)
+  await app.refresh()
+  await app.clear()
+  expect(app.scheduledUntil).toBe(0)
+  expect(app.mode).toBe("off")
+})
+
+test("clearing inside scheduled DND hours still shows them", async () => {
+  hours = { start: NOW - 3600, end: NOW + 7200 }
+  await app.apply(lunch)
+  await app.refresh()
+  await app.clear()
+  expect(app.scheduledUntil).toBe(NOW + 7200)
+  expect(app.mode).toBe("dnd")
 })
 
 test("ending DND keeps the status", async () => {
